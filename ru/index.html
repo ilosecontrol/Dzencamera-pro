@@ -629,6 +629,7 @@ a.logo:focus-visible,a.legal-logo:focus-visible{outline:2px solid var(--text);ou
 .logo svg.logo-full{width:auto;height:64px}
 @media (max-width:560px){.logo svg.logo-full{height:52px}}
 .legal-logo svg.logo-full{width:auto;height:30px}
+.faq{display:grid;gap:10px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px;transition:border-color .2s}.faq details[open]{border-color:var(--line-2)}.faq summary{cursor:pointer;list-style:none;position:relative;padding:20px 36px 20px 0;font-weight:700;font-size:17px;line-height:1.35}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--red);font-size:24px;font-weight:400;transition:transform .2s}.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}.faq summary:focus-visible{outline:2px solid var(--text);outline-offset:4px;border-radius:8px}.faq p{margin:0 0 20px;color:var(--muted);font-size:16px;max-width:70ch}
 .wa-float.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 .wa-float::before,.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;opacity:0;pointer-events:none;animation:wa-ring 3s ease-out 2s infinite}
 .wa-float::after{animation-delay:2.35s}
@@ -636,93 +637,174 @@ a.logo:focus-visible,a.legal-logo:focus-visible{outline:2px solid var(--text);ou
 .wa-float.is-hidden::before,.wa-float.is-hidden::after{animation:none}
 @media (prefers-reduced-motion:reduce){.wa-float{transition:none}.wa-float::before,.wa-float::after{animation:none}}
 </style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Organization",
-   "@id": "https://dzencamera.com.ar/#organization",
-   "name": "Dzencamera",
-   "alternateName": "Dzencamera | Productora Audiovisual",
-   "url": "https://dzencamera.com.ar/",
-   "logo": "https://dzencamera.com.ar/icon-v2.png",
-   "telephone": "+54 9 11 7230-2477",
-   "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Buenos Aires",
-    "addressCountry": "AR"
-   },
-   "areaServed": "AR",
-   "sameAs": [
-    "https://www.linkedin.com/company/dzencamera/",
-    "https://www.instagram.com/dzencamera.studio/"
-   ],
-   "founder": [
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-     "@id": "https://dzencamera.com.ar/#valeria-putitskaya"
+      "@type": "Organization",
+      "@id": "https://dzencamera.com.ar/#organization",
+      "name": "Dzencamera",
+      "alternateName": "Dzencamera | Productora Audiovisual",
+      "url": "https://dzencamera.com.ar/",
+      "logo": "https://dzencamera.com.ar/icon-v2.png",
+      "telephone": "+54 9 11 7230-2477",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Buenos Aires",
+        "addressCountry": "AR"
+      },
+      "areaServed": "AR",
+      "sameAs": [
+        "https://www.linkedin.com/company/dzencamera/",
+        "https://www.instagram.com/dzencamera.studio/"
+      ],
+      "founder": [
+        {
+          "@id": "https://dzencamera.com.ar/#valeria-putitskaya"
+        },
+        {
+          "@id": "https://dzencamera.com.ar/#natalia-arsentyeva"
+        },
+        {
+          "@id": "https://dzencamera.com.ar/#kirill-dolgov"
+        }
+      ]
     },
     {
-     "@id": "https://dzencamera.com.ar/#natalia-arsentyeva"
+      "@type": "Person",
+      "@id": "https://dzencamera.com.ar/#kirill-dolgov",
+      "name": "Kirill Dolgov",
+      "jobTitle": "CMO & Creative Producer",
+      "worksFor": {
+        "@id": "https://dzencamera.com.ar/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/kirill-dolgov/"
+      ]
     },
     {
-     "@id": "https://dzencamera.com.ar/#kirill-dolgov"
+      "@type": "Person",
+      "@id": "https://dzencamera.com.ar/#valeria-putitskaya",
+      "name": "Valeria Putitskaya",
+      "jobTitle": "Creative Director",
+      "worksFor": {
+        "@id": "https://dzencamera.com.ar/#organization"
+      },
+      "sameAs": [
+        "https://www.instagram.com/putitskaya_valeria/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://dzencamera.com.ar/#natalia-arsentyeva",
+      "name": "Natalia Arsentyeva",
+      "jobTitle": "Director of Photography",
+      "worksFor": {
+        "@id": "https://dzencamera.com.ar/#organization"
+      },
+      "sameAs": [
+        "https://www.instagram.com/dzencamera_ba/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://agencias.dzencamera.com.ar/#website",
+      "url": "https://agencias.dzencamera.com.ar/",
+      "name": "Dzencamera Agencias",
+      "inLanguage": [
+        "es",
+        "en",
+        "ru"
+      ],
+      "publisher": {
+        "@id": "https://dzencamera.com.ar/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://agencias.dzencamera.com.ar/ru/#faq",
+      "url": "https://agencias.dzencamera.com.ar/ru/",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://agencias.dzencamera.com.ar/#website"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Работаете под брендом агентства?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. На площадке и в переписке представляемся частью вашей команды, если не договорились иначе."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Будете выходить на моего клиента напрямую?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Мы не предлагаем вашему клиенту свои услуги ни во время проекта, ни после. Если нужно, фиксируем это письменно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Подписываете NDA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Материал не попадает в наше портфолио и соцсети без вашего согласия."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как считается бюджет?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Фиксированного прайса нет: бюджет считаем по запросу, исходя из состава группы, числа смен, объема работ и постпродакшна. Сумма фиксируется до старта, изменения принимаем только письменно."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько смен можно заказать?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Столько, сколько нужно для задачи: от одной смены до полного проекта. Количество согласуем заранее, до старта работ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно отдать только постпродакшн?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да: монтаж, цвет, звук, графика, субтитры и версии под платформы, на нашем или вашем материале."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "За сколько нужно бронировать съемку?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Минимум за 3 дня. За это время мы оценим проект, подберем лучшее оборудование под задачу, проинструктируем команду и соберем нужных людей."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "За какой срок сдаете?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Зависит от сложности и объема. Небольшие проекты, например Reels для Instagram, обычно сдаем за 2–3 дня, включая съемочный день."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Что отдаете в итоге?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Финальные версии под платформы, монтажные проекты или исходники, как договорились изначально."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "@type": "Person",
-   "@id": "https://dzencamera.com.ar/#kirill-dolgov",
-   "name": "Kirill Dolgov",
-   "jobTitle": "CMO & Creative Producer",
-   "worksFor": {
-    "@id": "https://dzencamera.com.ar/#organization"
-   },
-   "sameAs": [
-    "https://www.linkedin.com/in/kirill-dolgov/"
-   ]
-  },
-  {
-   "@type": "Person",
-   "@id": "https://dzencamera.com.ar/#valeria-putitskaya",
-   "name": "Valeria Putitskaya",
-   "jobTitle": "Creative Director",
-   "worksFor": {
-    "@id": "https://dzencamera.com.ar/#organization"
-   },
-   "sameAs": [
-    "https://www.instagram.com/putitskaya_valeria/"
-   ]
-  },
-  {
-   "@type": "Person",
-   "@id": "https://dzencamera.com.ar/#natalia-arsentyeva",
-   "name": "Natalia Arsentyeva",
-   "jobTitle": "Director of Photography",
-   "worksFor": {
-    "@id": "https://dzencamera.com.ar/#organization"
-   },
-   "sameAs": [
-    "https://www.instagram.com/dzencamera_ba/"
-   ]
-  },
-  {
-   "@type": "WebSite",
-   "@id": "https://agencias.dzencamera.com.ar/#website",
-   "url": "https://agencias.dzencamera.com.ar/",
-   "name": "Dzencamera Agencias",
-   "inLanguage": [
-    "es",
-    "en",
-    "ru"
-   ],
-   "publisher": {
-    "@id": "https://dzencamera.com.ar/#organization"
-   }
-  }
- ]
-}
-</script>
+  ]
+}</script>
 </head>
 <body>
 
@@ -886,8 +968,8 @@ a.logo:focus-visible,a.legal-logo:focus-visible{outline:2px solid var(--text);ou
   <p class="h2-note">Берем отдельный блок работ или&nbsp;весь продакшн. Прайс-листа нет: смета собирается под&nbsp;состав группы, количество смен и&nbsp;объем постпродакшна.</p>
   <div class="formats formats-d">
     <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg></div><div><span>Полный продакшн под&nbsp;ключ</span><p>От&nbsp;разработки до&nbsp;готовых версий под&nbsp;площадки. Клиент и&nbsp;стратегия остаются у&nbsp;вас.</p></div></div>
-    <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="13" height="11" rx="2"/><path d="M15.5 10.5l6-3v10l-6-3"/><circle cx="7" cy="5" r="1.6"/><circle cx="11.5" cy="5" r="1.6"/></svg></div><div><span>Съемочная группа на&nbsp;смену</span><p>Дневная ставка с&nbsp;техникой и&nbsp;людьми. Задачу на&nbsp;площадке ставите вы.</p></div></div>
-    <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M13 4v5M10 13l5 2.5-5 2.5z"/></svg></div><div><span>Постпродакшн</span><p>Монтаж, цвет, звук, графика и&nbsp;моушен, субтитры, версии под&nbsp;площадки. С&nbsp;нашим или&nbsp;вашим материалом.</p></div></div>
+    <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="13" height="11" rx="2"/><path d="M15.5 10.5l6-3v10l-6-3"/><circle cx="7" cy="5" r="1.6"/><circle cx="11.5" cy="5" r="1.6"/></svg></div><div><span>Съемочная группа на&nbsp;смену</span><p>Дневная ставка с&nbsp;техникой и&nbsp;людьми. Количество смен согласуем до&nbsp;старта работ.</p></div></div>
+    <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M13 4v5M10 13l5 2.5-5 2.5z"/></svg></div><div><span>Постпродакшн</span><p>Монтаж, цвет, звук, графика, субтитры, версии под&nbsp;площадки. С&nbsp;нашим или&nbsp;вашим материалом.</p></div></div>
     <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><span>Досъемки и&nbsp;срочные задачи</span><p>Не&nbsp;хватает кадров на&nbsp;монтаже или&nbsp;нужны вертикали под&nbsp;площадку. Заходим быстро.</p></div></div>
     <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></div><div><span>Креатив и&nbsp;сценарий</span><p>Идея, сценарий и&nbsp;раскадровка, если у&nbsp;вас&nbsp;нет&nbsp;свободного ресурса. Результат остается вашим.</p></div></div>
     <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div><span>Визуальный стиль и&nbsp;графика</span><p>Оформление ролика, титры и&nbsp;графика, если у&nbsp;клиента их&nbsp;еще&nbsp;нет.</p></div></div>
@@ -945,7 +1027,7 @@ a.logo:focus-visible,a.legal-logo:focus-visible{outline:2px solid var(--text);ou
     <div class="pl">
       <div class="scene ag-f" aria-hidden="true"><span class="nd n0 mono">Мы</span><span class="nd n1 mono">Вы</span><span class="nd n2 mono">Клиент</span><svg viewBox="0 0 280 120" preserveAspectRatio="none"><path class="ok1" d="M58 84 L140 40"/><path class="ok2" d="M140 40 L222 84"/><path class="no" d="M58 92 L222 92"/></svg><span class="x"></span></div><span class="n mono">B&nbsp;· Без&nbsp;обхода</span>
       <h3>Никаких прямых предложений</h3>
-      <p>Не&nbsp;выходим на&nbsp;вашего клиента со&nbsp;своими услугами ни&nbsp;во&nbsp;время проекта, ни&nbsp;после. Готовы зафиксировать это&nbsp;письменно.</p>
+      <p>Не&nbsp;выходим на&nbsp;вашего клиента со&nbsp;своими услугами ни&nbsp;во&nbsp;время проекта, ни&nbsp;после. Если нужно, фиксируем это&nbsp;письменно.</p>
     </div>
     <div class="pl">
       <div class="scene ag-g" aria-hidden="true"><div class="grid"><i class="t t0"></i><i class="t t1"></i><i class="t t2"></i><i class="t t3"></i><i class="t t4"></i><i class="t t5"></i></div><span class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="cap mono">Без&nbsp;вашего согласия</span></div><span class="n mono">C&nbsp;· Публикация</span>
@@ -969,6 +1051,22 @@ a.logo:focus-visible,a.legal-logo:focus-visible{outline:2px solid var(--text);ou
     <li><span class="tcode mono">Сцена 03</span><div><h3>Смена</h3><p>Работаем по&nbsp;утвержденному плану. Продюсер держит график и&nbsp;связь с&nbsp;вашим проджектом весь съемочный день.</p></div></li>
     <li><span class="tcode mono">Сцена 04</span><div><h3>Выдача</h3><p>Отдаем материал в&nbsp;оговоренных форматах: готовые версии под&nbsp;площадки, проектные файлы или&nbsp;исходники. Правки в&nbsp;оговоренном объеме.</p></div></li>
   </ol></div>
+</section>
+
+<section id="faq">
+  <span class="kicker mono"><span class="rec"><i></i>08</span> · Вопросы</span>
+  <h2>Частые вопросы</h2>
+  <div class="faq">
+    <details><summary>Работаете под&nbsp;брендом агентства?</summary><p>Да. На&nbsp;площадке и&nbsp;в&nbsp;переписке представляемся частью вашей команды, если не&nbsp;договорились иначе.</p></details>
+    <details><summary>Будете выходить на&nbsp;моего клиента напрямую?</summary><p>Нет. Мы&nbsp;не&nbsp;предлагаем вашему клиенту свои услуги ни&nbsp;во&nbsp;время проекта, ни&nbsp;после. Если нужно, фиксируем это&nbsp;письменно.</p></details>
+    <details><summary>Подписываете NDA?</summary><p>Да. Материал не&nbsp;попадает в&nbsp;наше портфолио и&nbsp;соцсети без&nbsp;вашего согласия.</p></details>
+    <details><summary>Как&nbsp;считается бюджет?</summary><p>Фиксированного прайса нет: бюджет считаем по&nbsp;запросу, исходя из&nbsp;состава группы, числа смен, объема работ и&nbsp;постпродакшна. Сумма фиксируется до&nbsp;старта, изменения принимаем только письменно.</p></details>
+    <details><summary>Сколько смен можно заказать?</summary><p>Столько, сколько нужно для&nbsp;задачи: от&nbsp;одной смены до&nbsp;полного проекта. Количество согласуем заранее, до&nbsp;старта работ.</p></details>
+    <details><summary>Можно отдать только постпродакшн?</summary><p>Да: монтаж, цвет, звук, графика, субтитры и&nbsp;версии под&nbsp;платформы, на&nbsp;нашем или&nbsp;вашем материале.</p></details>
+    <details><summary>За&nbsp;сколько нужно бронировать съемку?</summary><p>Минимум за&nbsp;3 дня. За&nbsp;это&nbsp;время мы&nbsp;оценим проект, подберем лучшее оборудование под&nbsp;задачу, проинструктируем команду и&nbsp;соберем нужных людей.</p></details>
+    <details><summary>За&nbsp;какой срок сдаете?</summary><p>Зависит от&nbsp;сложности и&nbsp;объема. Небольшие проекты, например Reels для&nbsp;Instagram, обычно сдаем за&nbsp;2–3 дня, включая съемочный день.</p></details>
+    <details><summary>Что&nbsp;отдаете в&nbsp;итоге?</summary><p>Финальные версии под&nbsp;платформы, монтажные проекты или&nbsp;исходники, как&nbsp;договорились изначально.</p></details>
+  </div>
 </section>
 
 <footer>

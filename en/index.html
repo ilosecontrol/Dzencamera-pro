@@ -629,6 +629,7 @@ a.logo:focus-visible,a.legal-logo:focus-visible{outline:2px solid var(--text);ou
 .logo svg.logo-full{width:auto;height:64px}
 @media (max-width:560px){.logo svg.logo-full{height:52px}}
 .legal-logo svg.logo-full{width:auto;height:30px}
+.faq{display:grid;gap:10px}.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px;transition:border-color .2s}.faq details[open]{border-color:var(--line-2)}.faq summary{cursor:pointer;list-style:none;position:relative;padding:20px 36px 20px 0;font-weight:700;font-size:17px;line-height:1.35}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--red);font-size:24px;font-weight:400;transition:transform .2s}.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}.faq summary:focus-visible{outline:2px solid var(--text);outline-offset:4px;border-radius:8px}.faq p{margin:0 0 20px;color:var(--muted);font-size:16px;max-width:70ch}
 .wa-float.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 .wa-float::before,.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;opacity:0;pointer-events:none;animation:wa-ring 3s ease-out 2s infinite}
 .wa-float::after{animation-delay:2.35s}
@@ -636,93 +637,174 @@ a.logo:focus-visible,a.legal-logo:focus-visible{outline:2px solid var(--text);ou
 .wa-float.is-hidden::before,.wa-float.is-hidden::after{animation:none}
 @media (prefers-reduced-motion:reduce){.wa-float{transition:none}.wa-float::before,.wa-float::after{animation:none}}
 </style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "Organization",
-   "@id": "https://dzencamera.com.ar/#organization",
-   "name": "Dzencamera",
-   "alternateName": "Dzencamera | Productora Audiovisual",
-   "url": "https://dzencamera.com.ar/",
-   "logo": "https://dzencamera.com.ar/icon-v2.png",
-   "telephone": "+54 9 11 7230-2477",
-   "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Buenos Aires",
-    "addressCountry": "AR"
-   },
-   "areaServed": "AR",
-   "sameAs": [
-    "https://www.linkedin.com/company/dzencamera/",
-    "https://www.instagram.com/dzencamera.studio/"
-   ],
-   "founder": [
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-     "@id": "https://dzencamera.com.ar/#valeria-putitskaya"
+      "@type": "Organization",
+      "@id": "https://dzencamera.com.ar/#organization",
+      "name": "Dzencamera",
+      "alternateName": "Dzencamera | Productora Audiovisual",
+      "url": "https://dzencamera.com.ar/",
+      "logo": "https://dzencamera.com.ar/icon-v2.png",
+      "telephone": "+54 9 11 7230-2477",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Buenos Aires",
+        "addressCountry": "AR"
+      },
+      "areaServed": "AR",
+      "sameAs": [
+        "https://www.linkedin.com/company/dzencamera/",
+        "https://www.instagram.com/dzencamera.studio/"
+      ],
+      "founder": [
+        {
+          "@id": "https://dzencamera.com.ar/#valeria-putitskaya"
+        },
+        {
+          "@id": "https://dzencamera.com.ar/#natalia-arsentyeva"
+        },
+        {
+          "@id": "https://dzencamera.com.ar/#kirill-dolgov"
+        }
+      ]
     },
     {
-     "@id": "https://dzencamera.com.ar/#natalia-arsentyeva"
+      "@type": "Person",
+      "@id": "https://dzencamera.com.ar/#kirill-dolgov",
+      "name": "Kirill Dolgov",
+      "jobTitle": "CMO & Creative Producer",
+      "worksFor": {
+        "@id": "https://dzencamera.com.ar/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/kirill-dolgov/"
+      ]
     },
     {
-     "@id": "https://dzencamera.com.ar/#kirill-dolgov"
+      "@type": "Person",
+      "@id": "https://dzencamera.com.ar/#valeria-putitskaya",
+      "name": "Valeria Putitskaya",
+      "jobTitle": "Creative Director",
+      "worksFor": {
+        "@id": "https://dzencamera.com.ar/#organization"
+      },
+      "sameAs": [
+        "https://www.instagram.com/putitskaya_valeria/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://dzencamera.com.ar/#natalia-arsentyeva",
+      "name": "Natalia Arsentyeva",
+      "jobTitle": "Director of Photography",
+      "worksFor": {
+        "@id": "https://dzencamera.com.ar/#organization"
+      },
+      "sameAs": [
+        "https://www.instagram.com/dzencamera_ba/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://agencias.dzencamera.com.ar/#website",
+      "url": "https://agencias.dzencamera.com.ar/",
+      "name": "Dzencamera Agencias",
+      "inLanguage": [
+        "es",
+        "en",
+        "ru"
+      ],
+      "publisher": {
+        "@id": "https://dzencamera.com.ar/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://agencias.dzencamera.com.ar/en/#faq",
+      "url": "https://agencias.dzencamera.com.ar/en/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://agencias.dzencamera.com.ar/#website"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do you work under the agency's brand?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. On set and in emails we present ourselves as part of your team, unless agreed otherwise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will you contact my client directly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We don't offer our services to your client, during or after the project. If needed, we put it in writing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you sign NDAs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The material doesn't go to our portfolio or social media without your approval."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the budget set?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There's no fixed rate: we calculate it on request based on crew, number of shoot days, scope of work and post-production. The figure is fixed before we start and changes are accepted only in writing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many shoot days can I book?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As many as the task needs: from a single day to the full project. We agree on the number before we start."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you do post-production only?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes: editing, color, sound, graphics, subtitles and platform versions, with our footage or yours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How far in advance should we book?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least 3 days. That gives us time to assess the project, pick the best equipment for the job, brief the team and bring in the right people."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does delivery take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on complexity and scope. Small projects, like Instagram Reels, are usually ready in 2–3 days, including the shoot day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do you deliver?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Final versions per platform, edit projects or raw footage, as agreed from the start."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "@type": "Person",
-   "@id": "https://dzencamera.com.ar/#kirill-dolgov",
-   "name": "Kirill Dolgov",
-   "jobTitle": "CMO & Creative Producer",
-   "worksFor": {
-    "@id": "https://dzencamera.com.ar/#organization"
-   },
-   "sameAs": [
-    "https://www.linkedin.com/in/kirill-dolgov/"
-   ]
-  },
-  {
-   "@type": "Person",
-   "@id": "https://dzencamera.com.ar/#valeria-putitskaya",
-   "name": "Valeria Putitskaya",
-   "jobTitle": "Creative Director",
-   "worksFor": {
-    "@id": "https://dzencamera.com.ar/#organization"
-   },
-   "sameAs": [
-    "https://www.instagram.com/putitskaya_valeria/"
-   ]
-  },
-  {
-   "@type": "Person",
-   "@id": "https://dzencamera.com.ar/#natalia-arsentyeva",
-   "name": "Natalia Arsentyeva",
-   "jobTitle": "Director of Photography",
-   "worksFor": {
-    "@id": "https://dzencamera.com.ar/#organization"
-   },
-   "sameAs": [
-    "https://www.instagram.com/dzencamera_ba/"
-   ]
-  },
-  {
-   "@type": "WebSite",
-   "@id": "https://agencias.dzencamera.com.ar/#website",
-   "url": "https://agencias.dzencamera.com.ar/",
-   "name": "Dzencamera Agencias",
-   "inLanguage": [
-    "es",
-    "en",
-    "ru"
-   ],
-   "publisher": {
-    "@id": "https://dzencamera.com.ar/#organization"
-   }
-  }
- ]
-}
-</script>
+  ]
+}</script>
 </head>
 <body>
 
@@ -886,8 +968,8 @@ a.logo:focus-visible,a.legal-logo:focus-visible{outline:2px solid var(--text);ou
   <p class="h2-note">We&nbsp;take a&nbsp;single block of&nbsp;work or&nbsp;the&nbsp;whole production. There is&nbsp;no&nbsp;fixed price list: the&nbsp;estimate depends on&nbsp;the&nbsp;crew, the&nbsp;number of&nbsp;shoot days and&nbsp;the&nbsp;amount of&nbsp;post-production.</p>
   <div class="formats formats-d">
     <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg></div><div><span>Turnkey production</span><p>From development to&nbsp;final versions for&nbsp;every platform. The&nbsp;client and&nbsp;the&nbsp;strategy stay with you.</p></div></div>
-    <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="13" height="11" rx="2"/><path d="M15.5 10.5l6-3v10l-6-3"/><circle cx="7" cy="5" r="1.6"/><circle cx="11.5" cy="5" r="1.6"/></svg></div><div><span>Crew for&nbsp;a&nbsp;shoot day</span><p>A&nbsp;day&nbsp;rate with gear and&nbsp;people. You&nbsp;direct the&nbsp;work on&nbsp;set.</p></div></div>
-    <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M13 4v5M10 13l5 2.5-5 2.5z"/></svg></div><div><span>Post-production</span><p>Editing, color, sound, graphics and&nbsp;motion, subtitles, platform versions. With our&nbsp;footage or&nbsp;yours.</p></div></div>
+    <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="13" height="11" rx="2"/><path d="M15.5 10.5l6-3v10l-6-3"/><circle cx="7" cy="5" r="1.6"/><circle cx="11.5" cy="5" r="1.6"/></svg></div><div><span>Crew for&nbsp;a&nbsp;shoot day</span><p>A&nbsp;day&nbsp;rate with gear and&nbsp;people. We&nbsp;agree on&nbsp;the&nbsp;number of&nbsp;days before we&nbsp;start.</p></div></div>
+    <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M13 4v5M10 13l5 2.5-5 2.5z"/></svg></div><div><span>Post-production</span><p>Editing, color, sound, graphics, subtitles, platform versions. With our&nbsp;footage or&nbsp;yours.</p></div></div>
     <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><span>Pickups and&nbsp;rush jobs</span><p>Missing shots in&nbsp;the&nbsp;edit or&nbsp;need verticals for&nbsp;a&nbsp;platform. We&nbsp;step in&nbsp;fast.</p></div></div>
     <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></div><div><span>Creative and&nbsp;script</span><p>Idea, script and&nbsp;storyboard when you&nbsp;have no&nbsp;free capacity. The&nbsp;result is&nbsp;yours.</p></div></div>
     <div class="fmt fmt-d"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><div><span>Visual style and&nbsp;graphics</span><p>Video design, titles and&nbsp;graphics if&nbsp;the&nbsp;client doesn't&nbsp;have them yet.</p></div></div>
@@ -945,7 +1027,7 @@ a.logo:focus-visible,a.legal-logo:focus-visible{outline:2px solid var(--text);ou
     <div class="pl">
       <div class="scene ag-f" aria-hidden="true"><span class="nd n0 mono">Us</span><span class="nd n1 mono">You</span><span class="nd n2 mono">Client</span><svg viewBox="0 0 280 120" preserveAspectRatio="none"><path class="ok1" d="M58 84 L140 40"/><path class="ok2" d="M140 40 L222 84"/><path class="no" d="M58 92 L222 92"/></svg><span class="x"></span></div><span class="n mono">B&nbsp;· No&nbsp;bypassing</span>
       <h3>No&nbsp;direct offers</h3>
-      <p>We&nbsp;never approach your client with our&nbsp;own&nbsp;services, during the&nbsp;project or&nbsp;after it. We&nbsp;are&nbsp;happy to&nbsp;put&nbsp;this in&nbsp;writing.</p>
+      <p>We&nbsp;never approach your client with our&nbsp;own&nbsp;services, during the&nbsp;project or&nbsp;after it. If&nbsp;needed, we&nbsp;put&nbsp;it&nbsp;in&nbsp;writing.</p>
     </div>
     <div class="pl">
       <div class="scene ag-g" aria-hidden="true"><div class="grid"><i class="t t0"></i><i class="t t1"></i><i class="t t2"></i><i class="t t3"></i><i class="t t4"></i><i class="t t5"></i></div><span class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="cap mono">Not&nbsp;without your OK</span></div><span class="n mono">C&nbsp;· Publishing</span>
@@ -969,6 +1051,22 @@ a.logo:focus-visible,a.legal-logo:focus-visible{outline:2px solid var(--text);ou
     <li><span class="tcode mono">Scene 03</span><div><h3>Shoot day</h3><p>We&nbsp;work to&nbsp;the&nbsp;approved plan. The&nbsp;producer keeps the&nbsp;schedule and&nbsp;stays in&nbsp;touch with your project manager all&nbsp;day.</p></div></li>
     <li><span class="tcode mono">Scene 04</span><div><h3>Delivery</h3><p>We&nbsp;deliver in&nbsp;the&nbsp;agreed formats: final platform versions, project files or&nbsp;raw&nbsp;footage. Revisions within the&nbsp;agreed scope.</p></div></li>
   </ol></div>
+</section>
+
+<section id="faq">
+  <span class="kicker mono"><span class="rec"><i></i>08</span> · FAQ</span>
+  <h2>Frequently asked questions</h2>
+  <div class="faq">
+    <details><summary>Do&nbsp;you&nbsp;work under the&nbsp;agency's&nbsp;brand?</summary><p>Yes. On&nbsp;set&nbsp;and&nbsp;in&nbsp;emails we&nbsp;present ourselves as&nbsp;part of&nbsp;your team, unless agreed otherwise.</p></details>
+    <details><summary>Will you&nbsp;contact my&nbsp;client directly?</summary><p>No. We&nbsp;don't&nbsp;offer our&nbsp;services to&nbsp;your client, during or&nbsp;after the&nbsp;project. If&nbsp;needed, we&nbsp;put&nbsp;it&nbsp;in&nbsp;writing.</p></details>
+    <details><summary>Do&nbsp;you&nbsp;sign NDAs?</summary><p>Yes. The&nbsp;material doesn't&nbsp;go&nbsp;to&nbsp;our&nbsp;portfolio or&nbsp;social media without your approval.</p></details>
+    <details><summary>How&nbsp;is&nbsp;the&nbsp;budget set?</summary><p>There's&nbsp;no&nbsp;fixed rate: we&nbsp;calculate it&nbsp;on&nbsp;request based on&nbsp;crew, number of&nbsp;shoot days, scope of&nbsp;work and&nbsp;post-production. The&nbsp;figure is&nbsp;fixed before we&nbsp;start and&nbsp;changes are&nbsp;accepted only in&nbsp;writing.</p></details>
+    <details><summary>How&nbsp;many shoot days can&nbsp;I&nbsp;book?</summary><p>As&nbsp;many as&nbsp;the&nbsp;task needs: from a&nbsp;single day&nbsp;to&nbsp;the&nbsp;full project. We&nbsp;agree on&nbsp;the&nbsp;number before we&nbsp;start.</p></details>
+    <details><summary>Do&nbsp;you&nbsp;do&nbsp;post-production only?</summary><p>Yes: editing, color, sound, graphics, subtitles and&nbsp;platform versions, with our&nbsp;footage or&nbsp;yours.</p></details>
+    <details><summary>How&nbsp;far&nbsp;in&nbsp;advance should we&nbsp;book?</summary><p>At&nbsp;least 3 days. That gives us&nbsp;time to&nbsp;assess the&nbsp;project, pick the&nbsp;best equipment for&nbsp;the&nbsp;job, brief the&nbsp;team and&nbsp;bring in&nbsp;the&nbsp;right people.</p></details>
+    <details><summary>How&nbsp;long does delivery take?</summary><p>It&nbsp;depends on&nbsp;complexity and&nbsp;scope. Small projects, like Instagram Reels, are&nbsp;usually ready in&nbsp;2–3 days, including the&nbsp;shoot day.</p></details>
+    <details><summary>What do&nbsp;you&nbsp;deliver?</summary><p>Final versions per&nbsp;platform, edit projects or&nbsp;raw&nbsp;footage, as&nbsp;agreed from the&nbsp;start.</p></details>
+  </div>
 </section>
 
 <footer>
